@@ -1,6 +1,6 @@
 # EcoSort — Desafio da Coleta Seletiva
 
-Projeto Integrador — Trabalho Final (P4)  
+Trabalho Final (P4) — Projeto Integrador  
 Ciência da Computação — PUC Minas  
 2026
 
@@ -11,51 +11,35 @@ desenvolvido para incentivar o aprendizado sobre a classificação
 correta dos resíduos recicláveis.
 
 O projeto combina tecnologia, sustentabilidade, sensores e
-estratégias de gamificação, proporcionando uma experiência
-interativa de educação ambiental.
+gamificação para proporcionar uma experiência interativa de
+educação ambiental.
 
 ## 2. Problema identificado
 
-A separação inadequada dos resíduos dificulta a coleta seletiva
-e o reaproveitamento dos materiais recicláveis.
+A falta de conhecimento sobre a separação correta dos resíduos
+dificulta a coleta seletiva e o reaproveitamento de materiais
+recicláveis.
 
 O EcoSort busca contribuir para a conscientização ambiental
-por meio de desafios educativos e interativos.
+por meio de desafios educativos.
 
 ## 3. Objetivos de Desenvolvimento Sustentável
 
-O projeto está relacionado à **ODS 12 — Consumo e Produção
-Responsáveis**, da Agenda 2030 da ONU.
-
-Sua proposta está associada à meta 12.5, que busca reduzir
+O projeto está relacionado à ODS 12 — Consumo e Produção
+Responsáveis, especialmente à meta 12.5, que busca reduzir
 a geração de resíduos por meio da prevenção, redução,
 reciclagem e reutilização.
 
 ## 4. Proposta de produto (MVP)
 
-- **Problema:** falta de conhecimento sobre coleta seletiva.
-- **Público-alvo:** estudantes e participantes de atividades
+- Problema: falta de conhecimento sobre coleta seletiva.
+- Público-alvo: estudantes e participantes de atividades
   de educação ambiental.
-- **Solução:** estação educativa gamificada baseada em Arduino.
-- **Diferencial:** integração entre gamificação, sustentabilidade,
-  monitoramento ambiental e comunicação serial bidirecional.
+- Solução: estação educativa gamificada baseada em Arduino.
+- Diferencial: integração entre educação ambiental,
+  gamificação, sensores e interatividade.
 
-## 5. Funcionalidades
-
-- Classificação de resíduos recicláveis.
-- Sistema de pontuação e vidas.
-- Três níveis de dificuldade.
-- Dez rodadas por partida.
-- Embaralhamento dos resíduos sem repetição.
-- Armazenamento do recorde na EEPROM.
-- Monitoramento da luminosidade.
-- Detecção de sobrecarga.
-- Detecção de recipiente cheio.
-- Pausa automática da partida.
-- Feedback visual e sonoro.
-- Comunicação serial bidirecional.
-
-## 6. Componentes utilizados
+## 5. Componentes utilizados
 
 | Componente | Quantidade | Pino |
 |---|---:|---|
@@ -78,34 +62,52 @@ reciclagem e reutilização.
 | Resistores de 10 kΩ | 2 | — |
 | Fios de conexão | Diversos | — |
 
-## 7. Funcionamento
+## 6. Funcionamento
 
-1. Inicie a partida pressionando o botão.
-2. Observe o resíduo apresentado no LCD.
-3. Utilize o potenciômetro para selecionar uma categoria.
-4. Confirme a resposta pressionando o botão.
-5. Acompanhe a pontuação e as vidas restantes.
-6. Complete as dez rodadas antes de perder todas as vidas.
+O jogador inicia a partida com três vidas e zero pontos.
 
-### Categorias
+A cada rodada, um resíduo é apresentado no LCD. O jogador
+seleciona a categoria utilizando o potenciômetro e confirma
+sua resposta pressionando o botão.
 
-| Cor do LED | Categoria |
-|---|---|
-| Azul | Papel |
-| Vermelho | Plástico |
-| Amarelo | Metal |
-| Verde | Vidro |
+As categorias são representadas pelas seguintes cores:
 
-O LED branco indica o tempo restante por meio da variação
-de intensidade luminosa utilizando PWM.
+- Azul: papel.
+- Vermelho: plástico.
+- Amarelo: metal.
+- Verde: vidro.
 
-## 8. Gamificação
+O LED branco indica o tempo restante da rodada.
+
+A partida termina após dez rodadas ou quando todas as vidas
+são perdidas.
+
+### Funcionamento dos sensores
+
+- LDR: influencia a dificuldade conforme a luminosidade.
+- FSR: identifica condições de sobrecarga.
+- Ultrassônico: simula a detecção de recipiente cheio.
+
+A partida é pausada automaticamente em condições de
+sobrecarga, recipiente cheio ou falha no ultrassônico.
+
+## 7. Gamificação
+
+- Pontuação.
+- Sistema de vidas.
+- Penalidades.
+- Níveis de dificuldade.
+- Recorde.
+- Aleatoriedade dos resíduos.
+- Feedback visual e sonoro.
+
+### Pontuação e penalidades
 
 | Evento | Pontuação | Vidas |
-|---|---:|---:|
+|---|---:|---|
 | Acerto | +100 | Sem alteração |
-| Erro | -50 | -1 |
-| Tempo esgotado | -25 | -1 |
+| Erro | -50 | -1 vida |
+| Tempo esgotado | -25 | -1 vida |
 
 A pontuação mínima é zero.
 
@@ -117,63 +119,65 @@ A pontuação mínima é zero.
 | Agente Ambiental | 4 a 7 | 15 segundos |
 | Guardião do Planeta | 8 a 10 | 10 segundos |
 
-O tempo disponível também é influenciado pela luminosidade
-detectada pelo fotoresistor no início de cada rodada.
-
-## 9. Firmware
+## 8. Firmware
 
 O código foi desenvolvido em C/C++, utilizando as seguintes
 técnicas:
 
 - Modularização por funções.
 - Média de dez leituras analógicas.
-- Debounce de 35 milissegundos.
+- Debounce.
 - Histerese.
-- Calibração dos sensores.
+- Filtragem e calibração dos sensores.
 - Controle de tempo com millis().
 - Máquina de estados.
 - Controle de intensidade por PWM.
-- Armazenamento de recorde na EEPROM.
-- Comunicação serial bidirecional.
+- Armazenamento do recorde na EEPROM.
 
-## 10. Conectividade
+## 9. Conectividade
 
-O EcoSort utiliza comunicação serial a 9600 baud para
-enviar informações e receber comandos.
+O EcoSort utiliza comunicação serial bidirecional,
+permitindo o envio de informações e o recebimento
+de comandos.
 
 | Comando | Função |
 |---|---|
-| S | Consultar dados da partida e dos sensores |
+| S | Consultar informações da partida e dos sensores |
 | R | Consultar o recorde |
 | A | Consultar os alertas da estação |
 
-A comunicação foi implementada e testada utilizando o Monitor
-Serial do Tinkercad.
+Devido às limitações do Tinkercad, a comunicação foi
+demonstrada pelo Monitor Serial, preparando o firmware
+para uma futura integração Bluetooth.
 
-O firmware está preparado para uma futura integração com
-um módulo Bluetooth. Entretanto, devido às limitações do
-ambiente virtual, não foi estabelecida uma conexão Bluetooth
-real com dispositivos móveis.
+Não foi realizada uma conexão Bluetooth real nesta versão.
 
-## 11. Documentação
+## 10. Documentação
 
-- [Relatório final](docs/Relatorio_Final.pdf)
-- [Algoritmo e pseudocódigo](docs/Algoritmo.pdf)
-- [Apresentação](docs/Apresentacao.pdf)
-- [Código-fonte](src/EcoSort.ino)
-- [Esquemático do circuito](hardware/)
-- [Registros do projeto](media/)
+O repositório contém:
 
-## 12. Links do projeto
+- Relatório final do projeto.
+- Pseudocódigo.
+- Slides da apresentação.
+- Código-fonte.
+- Esquemático eletrônico.
+- Registros do funcionamento no Tinkercad.
 
-- [Projeto no Tinkercad](INSERIR_LINK_TINKERCAD)
-- [Vídeo de pitch e demonstração](INSERIR_LINK_YOUTUBE)
+## 11. Vídeo do projeto
+
+https://youtu.be/xG8g_ccCejA
+
+## 12. Resultados
+
+O projeto foi desenvolvido e testado no Tinkercad,
+apresentando funcionamento satisfatório dos sensores,
+atuadores, estratégias de gamificação e comunicação serial.
 
 ## 13. Melhorias futuras
 
 - Construção do protótipo físico.
 - Integração com Bluetooth.
-- Desenvolvimento de uma interface mobile.
+- Desenvolvimento de um aplicativo para celular.
 - Ampliação dos desafios educativos.
 - Implementação de ranking entre jogadores.
 
