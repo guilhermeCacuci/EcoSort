@@ -155,41 +155,21 @@ um módulo Bluetooth. Entretanto, devido às limitações do
 ambiente virtual, não foi estabelecida uma conexão Bluetooth
 real com dispositivos móveis.
 
-## 11. Protótipo
-
-O protótipo foi desenvolvido e validado em ambiente virtual
-utilizando o Tinkercad.
-
-### Esquemático
-
-![Esquemático do EcoSort](hardware/Esquematico.png)
-
-### Demonstração do circuito
-
-![Circuito do EcoSort](media/Circuito.png)
-
-### Partida em andamento
-
-![Demonstração](media/Demonstracao.png)
-
-### Comunicação serial
-
-![Monitor Serial](media/Monitor_Serial.png)
-
-## 12. Documentação
+## 11. Documentação
 
 - [Relatório final](docs/Relatorio_Final.pdf)
 - [Algoritmo e pseudocódigo](docs/Algoritmo.pdf)
 - [Apresentação](docs/Apresentacao.pdf)
 - [Código-fonte](src/EcoSort.ino)
+- [Esquemático do circuito](hardware/)
+- [Registros do projeto](media/)
 
-## 13. Links do projeto
+## 12. Links do projeto
 
 - [Projeto no Tinkercad](INSERIR_LINK_TINKERCAD)
-- [Vídeo de pitch](INSERIR_LINK_PITCH)
-- [Vídeo de demonstração](INSERIR_LINK_DEMONSTRACAO)
+- [Vídeo de pitch e demonstração](INSERIR_LINK_YOUTUBE)
 
-## 14. Melhorias futuras
+## 13. Melhorias futuras
 
 - Construção do protótipo físico.
 - Integração com Bluetooth.
@@ -197,14 +177,14 @@ utilizando o Tinkercad.
 - Ampliação dos desafios educativos.
 - Implementação de ranking entre jogadores.
 
-## 15. Integrantes
+## 14. Integrantes
 
 - Davi Enrique de Matos Rezende
 - Davi Rodrigues Barbosa
 - Guilherme Caçuci Ladislau
 - Keven William
 
-## 16. Tecnologias utilizadas
+## 15. Tecnologias utilizadas
 
 - Arduino Uno R3
 - C/C++
