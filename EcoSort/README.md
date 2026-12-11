@@ -167,6 +167,12 @@ O repositório contém:
 
 https://youtu.be/xG8g_ccCejA
 
+## Projeto no Tinkercad
+
+Acesse o circuito completo do EcoSort e execute a simulação:
+
+[Analisar e simular o EcoSort no Tinkercad](https://www.tinkercad.com/things/lf3jkJ8hUxJ-ecosort/editel?sharecode=QVTf3o7odFq5_iM0Ew72bPmIuFM12sutrGOLu9g2j3U)
+
 ## 12. Resultados
 
 O projeto foi desenvolvido e testado no Tinkercad,
